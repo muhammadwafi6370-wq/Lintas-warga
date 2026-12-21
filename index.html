@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINTAS WARGA — Berita Terkini, Suara Masyarakat</title>
+<meta name="description" content="Portal berita independen Indonesia. Berita terkini, akurat, terpercaya dari seluruh Nusantara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span id="todayDate">Memuat tanggal...</span>
+    <div class="topbar-right">
+      <span id="liveClock">--:--:--</span>
+      <button id="themeBtn" class="theme-btn">Mode Gelap</button>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#" class="logo" onclick="goHome(event)">
+      <div class="logo-mark">LW</div>
+      <div class="logo-text">LINTAS<span>WARGA</span></div>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Cari">Cari</button>
+      <button class="icon-btn" id="menuToggle" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="active" data-cat="all" onclick="filterCategory('all', this)">Beranda</a>
+      <a href="#" data-cat="Nasional" onclick="filterCategory('Nasional', this)">Nasional</a>
+      <a href="#" data-cat="Daerah" onclick="filterCategory('Daerah', this)">Daerah</a>
+      <a href="#" data-cat="Politik" onclick="filterCategory('Politik', this)">Politik</a>
+      <a href="#" data-cat="Ekonomi" onclick="filterCategory('Ekonomi', this)">Ekonomi</a>
+      <a href="#" data-cat="Teknologi" onclick="filterCategory('Teknologi', this)">Teknologi</a>
+      <a href="#" data-cat="Olahraga" onclick="filterCategory('Olahraga', this)">Olahraga</a>
+      <a href="#" data-cat="Hiburan" onclick="filterCategory('Hiburan', this)">Hiburan</a>
+      <a href="#" data-cat="Lifestyle" onclick="filterCategory('Lifestyle', this)">Lifestyle</a>
+    </div>
+  </nav>
+</header>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Cari berita, topik, kategori...">
+    <button class="close-search" onclick="closeSearch()">X</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-label">BREAKING NEWS</div>
+  <div class="ticker-track">
+    <span id="tickerText">Memuat berita...</span>
+  </div>
+</div>
+
+<main class="container" id="mainContent">
+  <section class="hero-section" id="heroSection">
+    <div class="hero-main" id="heroMain"></div>
+    <div class="hero-side" id="heroSide"></div>
+  </section>
+
+  <div class="info-bar">
+    <span>Informasi</span>
+    <span id="infoText">Selamat datang di LINTAS WARGA. Konten DEMO untuk showcase.</span>
+  </div>
+
+  <div class="content-layout">
+    <div class="content-main">
+      <div class="section-header">
+        <h2 class="section-title" id="sectionTitle">Berita Terbaru</h2>
+        <div class="section-filter" id="sectionFilter"></div>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+    <aside class="sidebar">
+      <div class="side-box">
+        <div class="side-title">Terpopuler</div>
+        <div id="popularList"></div>
+      </div>
+      <div class="side-box">
+        <div class="side-title">Topik Hangat</div>
+        <div class="tags-cloud" id="tagsCloud"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="article-modal" id="articleModal">
+  <div class="article-content">
+    <button class="article-close" onclick="closeArticle()">X</button>
+    <div class="article-header">
+      <span class="article-cat" id="articleCat"></span>
+      <h1 class="article-title" id="articleTitle"></h1>
+      <div class="article-meta" id="articleMeta"></div>
+    </div>
+    <img class="article-img" id="articleImg" src="" alt="">
+    <div class="article-body" id="articleBody"></div>
+    <div class="article-actions">
+      <button onclick="shareWA()">Share WhatsApp</button>
+      <button onclick="copyLink()">Copy Link</button>
+      <button id="bookmarkBtn" onclick="bookmarkCurrent()">Bookmark</button>
+      <button onclick="closeArticle()">Kembali</button>
+    </div>
+    <div class="related-articles">
+      <h3>Artikel Terkait</h3>
+      <div class="related-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-mark">LW</div>
+        <div class="logo-text">LINTAS<span>WARGA</span></div>
+        <p>Portal berita independen. Berita Terkini, Suara Masyarakat.</p>
+      </div>
+      <div>
+        <h4>Kategori</h4>
+        <a href="#" onclick="filterCategory('Nasional')">Nasional</a>
+        <a href="#" onclick="filterCategory('Ekonomi')">Ekonomi</a>
+        <a href="#" onclick="filterCategory('Olahraga')">Olahraga</a>
+        <a href="#" onclick="filterCategory('Teknologi')">Teknologi</a>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <a href="#">Tentang Kami</a>
+        <a href="#">Redaksi</a>
+        <a href="#">Pedoman Media Siber</a>
+        <a href="#">Kontak</a>
+      </div>
+      <div>
+        <h4>Ikuti Kami</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter / X</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="copyrightYear"></span> LINTAS WARGA — Konten DEMO untuk keperluan showcase.
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()">Atas</button>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
